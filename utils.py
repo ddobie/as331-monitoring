@@ -125,7 +125,7 @@ def validate_sbid(sbid, dest_dir):
     if num_fits != 3:
         logger.critical(f"Number of FITS files incorrect for SB{sbid} ({num_fits})")
         valid = False
-    if num_sel != 1:
+    if num_sel != 2:
         logger.critical(f"Number of selavy catalogues incorrect for SB{sbid} ({num_sel})")
         valid = False
     

@@ -17,4 +17,4 @@ casdapy -v download \
     --checksum-fail-mode delete \
     --filenames-like '%taylor.0.restored.conv%' \
     --credentials-file $credentials_file \
-    --job-size 4
+    --job-size 10

@@ -177,5 +177,5 @@ if __name__ == '__main__':
         as331_paths+deep_archival_paths,
     ]
 
-    #main(run_names, base_paths)
-    process_runs(run_names[1:], base_paths[1:], dump_db=True, run_pipeline=True)
+    main(run_names, base_paths)
+    #process_runs(run_names[1:], base_paths[1:], dump_db=True, run_pipeline=True)
