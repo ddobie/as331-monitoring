@@ -22,7 +22,7 @@ def validate_sbid(base_path, sbid_str):
     num_images = get_num_files(base_path, f"image.i*.{sbid_str}.*.fits")
     num_noisemaps = get_num_files(base_path, f"noiseMap.*.{sbid_str}.*.fits")
     num_meanmaps = get_num_files(base_path, f"meanMap.*.{sbid_str}.*.fits")
-    num_selavy = get_num_files(base_path, f"selavy*.{sbid_str}.*.components.xml")
+    num_selavy = get_num_files(base_path, f"selavy*.{sbid_str}.*.components*.xml")
     
     if num_images==1 and num_noisemaps==1 and num_meanmaps==1 and num_selavy==1:
         return True
@@ -59,7 +59,7 @@ def generate_config(
             suffix = '.fits'
         elif dtype == 'selavy':
             prefix = 'selavy'
-            suffix = 'components.xml'
+            suffix = 'components*.xml'
         elif dtype == 'noise':
             prefix = 'noiseMap.i'
             suffix = '.fits'

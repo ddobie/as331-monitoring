@@ -67,15 +67,15 @@ def get_fields():
     
     return [elais_s1, xmm_lss, ecdfs, cosmos, edfs_a, edfs_b]
 
-def build_casda_df():
+def build_casda_df(height=6.3, width=7.2):
     logger.debug("Clearing CASDA cache")
     Casda.clear_cache()
     casda_dfs = []
     for sc in get_fields():
         result_table = Casda.query_region(
             sc.to_string('hmsdms'),
-            height="3.5 deg",
-            width="3.5 deg"
+            height=f"{height} deg",
+            width=f"{width} deg"
         )
         casda_dfs.append(result_table.to_pandas())
     return pd.concat(casda_dfs)
@@ -125,7 +125,7 @@ def validate_sbid(sbid, dest_dir):
     if num_fits != 3:
         logger.critical(f"Number of FITS files incorrect for SB{sbid} ({num_fits})")
         valid = False
-    if num_sel != 2:
+    if num_sel != 1:
         logger.critical(f"Number of selavy catalogues incorrect for SB{sbid} ({num_sel})")
         valid = False
     
