@@ -185,13 +185,13 @@ def calc_forced_fits(
         use_clusters=False,
     )
     
-    flux_peak, flux_peak_err, flux_int, flux_int_err, chisq, dof, iscluster, fit_a, fit_a_err, fit_b, fit_b_err, fit_pa, fit_pa_err, sc, ra_err_arcsec, dec_err_arcsec = results
+    #flux_peak, flux_peak_err, flux_int, flux_int_err, chisq, dof, iscluster, fit_a, fit_a_err, fit_b, fit_b_err, fit_pa, fit_pa_err, sc, ra_err_arcsec, dec_err_arcsec = results
     
     df = pd.DataFrame({
-        'flux_peak':results[0],
-        'flux_int':results[2],
-        'flux_peak_err':results[1],
-        'flux_int_err':results[3],
+        'flux_peak':results[0]*1e3,
+        'flux_int':results[2]*1e3,
+        'flux_peak_err':results[1]*1e3,
+        'flux_int_err':results[3]*1e3,
         'maj_axis': results[7],
         'maj_axis_err': results[8],
         'min_axis': results[9],
@@ -253,6 +253,7 @@ def update_component_cat(component_path, islands_to_edit, forced_df, out_dir):
     for col in forced_df.columns:
         new_vals = forced_df.loc[islands_to_edit_ordered, col].values
         table_clean[col][edit_idx] = new_vals
+    table_clean['has_siblings'][edit_idx] = 0
     table_out = crop_catalogue(table_clean, ddf_sc) 
     from_table(table_out).to_xml(out_path)
 
@@ -275,35 +276,35 @@ def make_symlinks(in_dir, out_dir):
         filtered_file.symlink_to(fits_file)
 
 
-def run_all():
+def run_all(overwrite=True):
     print("Running AS331 data...")
     in_dir = Path('/import/vera2/ddob1600/AS331/casda_data')
     out_dir = Path('/import/vera2/ddob1600/AS331/casda_data_filtered')
-    main(in_dir, out_dir)
+    main(in_dir, out_dir, overwrite=overwrite)
     make_symlinks(in_dir, out_dir)
     
     print("Running deep archival data...")
     in_dir = Path('/import/vera2/ddob1600/AS331/archival_data/deep_archival_data')
     out_dir = Path('/import/vera2/ddob1600/AS331/archival_data_filtered/deep_archival_data')
-    main(in_dir, out_dir)
+    main(in_dir, out_dir, overwrite=overwrite)
     make_symlinks(in_dir, out_dir)
 
     print("Running other archival data...")
     in_dir = Path('/import/vera2/ddob1600/AS331/archival_data/other_archival_data')
     out_dir = Path('/import/vera2/ddob1600/AS331/archival_data_filtered/other_archival_data')
-    main(in_dir, out_dir)
+    main(in_dir, out_dir, overwrite=overwrite)
     make_symlinks(in_dir, out_dir)
 
     print("Running VAST archival data...")
     in_dir = Path('/import/vera2/ddob1600/AS331/archival_data/vast_archival_data')
     out_dir = Path('/import/vera2/ddob1600/AS331/archival_data_filtered/vast_archival_data')
-    main(in_dir, out_dir)
+    main(in_dir, out_dir, overwrite=overwrite)
     make_symlinks(in_dir, out_dir)
 
     print("Running RACS data...")
     in_dir = Path('/import/vera2/ddob1600/AS331/archival_data/racs_archival_data')
     out_dir = Path('/import/vera2/ddob1600/AS331/archival_data_filtered/racs_archival_data')
-    main(in_dir, out_dir)
+    main(in_dir, out_dir, overwrite=overwrite)
     make_symlinks(in_dir, out_dir)
 
 
@@ -332,3 +333,4 @@ def cli():
 
 if __name__ == '__main__':
     cli()
+    #run_all()

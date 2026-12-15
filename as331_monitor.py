@@ -123,6 +123,7 @@ def main(
     as331_dest_dir = "/import/vera2/ddob1600/AS331/casda_data/",
     sleep_time = 1800,
     run_pipeline=True,
+    dump_db=True
     ):
     user, password = get_credentials()
     
@@ -170,7 +171,7 @@ def main(
                 filtered_dest_dir = archive_dir.parent.parent / (archive_dir.parent.name + "_filtered") / archive_dir.name
                 run_catalogue_filtering(sbid, archive_dir, filtered_dest_dir)
             if run_pipeline:
-                process_runs(run_names, base_paths_per_run)
+                process_runs(run_names, base_paths_per_run, dump_db=dump_db)
 
 def run_catalogue_filtering(sbid, in_dir, out_dir):
     in_file = list(in_dir.glob(f"selavy-*{sbid}*.components.xml"))[0]
@@ -267,30 +268,29 @@ def run_filtering():
 
 if __name__ == '__main__':
     
-    #run_names = ['casda-as331', 'casda-complete', 'casda-deep']
-    #base_paths = [
-    #    as331_paths,
-    #    as331_paths+deep_archival_paths+shallow_archival_paths,        
-    #    as331_paths+deep_archival_paths,
-    #]
+    """
+    run_names = ['casda-deep-filtered']
+    base_paths = [     
+        as331_paths_filtered+deep_archival_paths_filtered,
+    ]
     
-    #main(run_names, base_paths, run_pipeline=False)
-    #exit()
+    process_runs(run_names, base_paths, run_pipeline=True, dump_db=False)
+    exit()
+    """
     
     run_names = [
         'casda-as331-filtered',
         'casda-complete-filtered',
-        #'casda-deep-filtered'
+        'casda-deep-filtered'
     ]
     base_paths = [
         as331_paths_filtered,
      as331_paths_filtered + deep_archival_paths_filtered + shallow_archival_paths_filtered,        
-        #as331_paths_filtered + deep_archival_paths_filtered,
+        as331_paths_filtered + deep_archival_paths_filtered,
     ]
 
-    main(run_names, base_paths, run_pipeline=True)
-    
-    #process_runs(run_names[1:2], base_paths[1:2], run_pipeline=True, dump_db=False)
+    main(run_names, base_paths, run_pipeline=True, dump_db=True)
+    #process_runs(run_names, base_paths, run_pipeline=True, dump_db=False)
     
     
     
